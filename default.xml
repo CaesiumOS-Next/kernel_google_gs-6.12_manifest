@@ -7,31 +7,32 @@
   <remote  name="aosp"
            fetch="https://android.googlesource.com"
            review="android-review.googlesource.com"
-           revision="refs/heads/main-kernel-build-2024" />
+           revision="refs/heads/main-kernel-2025" />
 
-  <default revision="refs/heads/lineage-24.0"
+  <default revision="refs/heads/lineage-24.2"
            remote="github"
            sync-c="true"
            sync-j="4" />
 
-  <project path="build/bazel_common_rules" name="platform/build/bazel_common_rules" remote="aosp" />
   <project path="build/kernel" name="kernel/build" remote="aosp" />
-  <project path="common/gki" name="kernel/common" remote="aosp" revision="refs/tags/android15-6.6-2026-04_r36">
+  <project path="common/gki" name="kernel/common" remote="aosp" revision="refs/tags/android16-6.12-2026-06_r53">
     <linkfile dest="common/build.config.constants" src="build.config.constants" />
     <linkfile dest="common/modules.bzl" src="modules.bzl" />
     <linkfile dest=".clang-format" src=".clang-format" />
   </project>
+  <project path="external/bazel-contrib-bazel_features" name="platform/external/bazel-contrib-bazel_features" remote="aosp" />
   <project path="external/bazel-skylib" name="platform/external/bazel-skylib" remote="aosp" />
   <project path="external/bazelbuild-bazel-central-registry" name="platform/external/bazelbuild-bazel-central-registry" remote="aosp" />
   <project path="external/bazelbuild-platforms" name="platform/external/bazelbuild-platforms" remote="aosp" />
-  <project path="external/bazelbuild-apple_support" name="platform/external/bazelbuild-apple_support" remote="aosp" />
   <project path="external/bazelbuild-rules_cc" name="platform/external/bazelbuild-rules_cc" remote="aosp" />
-  <project path="external/bazelbuild-rules_java" name="platform/external/bazelbuild-rules_java" remote="aosp" />
   <project path="external/bazelbuild-rules_license" name="platform/external/bazelbuild-rules_license" remote="aosp" />
   <project path="external/bazelbuild-rules_pkg" name="platform/external/bazelbuild-rules_pkg" remote="aosp" />
   <project path="external/bazelbuild-rules_python" name="platform/external/bazelbuild-rules_python" remote="aosp" />
+  <project path="external/bazelbuild-rules_rust" name="platform/external/bazelbuild-rules_rust" remote="aosp" />
+  <project path="external/bazelbuild-rules_shell" name="platform/external/bazelbuild-rules_shell" remote="aosp" />
   <project path="external/bionic" name="platform/bionic" remote="aosp" revision="main-kernel" />
   <project path="external/lz4" name="platform/external/lz4" remote="aosp" />
+  <project path="external/nanopb-c" name="LineageOS/android_external_nanopb-c-upstream" />
   <project path="external/pigz" name="platform/external/pigz" remote="aosp" />
   <project path="external/python/absl-py" name="platform/external/python/absl-py" remote="aosp" />
   <project path="external/toybox" name="platform/external/toybox" remote="aosp" />
@@ -46,21 +47,20 @@
   <project path="prebuilts/rust" name="platform/prebuilts/rust" clone-depth="1" remote="aosp" />
   <project path="tools/mkbootimg" name="platform/system/tools/mkbootimg" remote="aosp" />
 
-  <project path="manifest" name="LineageOS/android_kernel_google_gs-6.6_manifest" />
-  <project path="prebuilts/gki" name="LineageOS/android_kernel_google_gs-6.6_prebuilts_gki" clone-depth="1" />
-  <project path="private/devices" name="LineageOS/android_kernel_google_gs-6.6_devices">
+  <project path="manifest" name="LineageOS/android_kernel_google_gs-6.12_manifest" />
+  <project path="prebuilts/gki" name="LineageOS/android_kernel_google_gs-6.12_prebuilts_gki" clone-depth="1" />
+  <project path="private/devices" name="LineageOS/android_kernel_google_gs-6.12_devices">
     <linkfile dest="AGENTS.md" src="google/common/workspace/root.AGENTS.md" />
     <linkfile dest="MODULE.bazel" src="google/common/workspace/root.MODULE.bazel" />
     <linkfile dest="common/BUILD.bazel" src="google/common/workspace/common.BUILD.bazel" />
     <linkfile dest="private/.clang-format" src="google/common/workspace/private.clang-format" />
     <linkfile dest="tools/bazel" src="google/common/tools/bazel.sh" />
-    <linkfile dest="tools/build_dist.sh" src="google/common/tools/build_dist.sh" />
+    <linkfile dest="tools/bste_test" src="google/common/tools/bste_test.sh" />
     <linkfile dest="tools/build_compile_commands.sh" src="google/common/tools/build_compile_commands.sh" />
-    <linkfile dest="update_symbol_list.sh" src="google/common/tools/update_symbol_list.sh" />
-    <linkfile dest="download_prebuilts.py" src="google/common/tools/download_prebuilts.py" />
-    <linkfile dest="run_kunit_tests_on_device.sh" src="google/common/tools/run_kunit_tests_on_device.sh" />
-    <linkfile dest="build_raviole.sh" src="google/raviole/build_raviole.sh" />
-    <linkfile dest="build_bluejay.sh" src="google/bluejay/build_bluejay.sh" />
+    <linkfile dest="tools/build_dist.sh" src="google/common/tools/build_dist.sh" />
+    <linkfile dest="tools/download_prebuilts" src="google/common/tools/download_prebuilts.py" />
+    <linkfile dest="tools/gittool" src="google/common/tools/gittool.sh" />
+    <linkfile dest="tools/repotool" src="google/common/tools/repotool.sh" />
     <linkfile dest="build_pantah.sh" src="google/pantah/build_pantah.sh" />
     <linkfile dest="build_lynx.sh" src="google/lynx/build_lynx.sh" />
     <linkfile dest="build_felix.sh" src="google/felix/build_felix.sh" />
@@ -73,6 +73,9 @@
     <linkfile dest="build_muzel.sh" src="google/muzel/build_muzel.sh" />
     <linkfile dest="build_rango.sh" src="google/rango/build_rango.sh" />
     <linkfile dest="build_stallion.sh" src="google/stallion/build_stallion.sh" />
+    <linkfile dest="build_spacecraft.sh" src="google/spacecraft/build_spacecraft.sh" />
+    <linkfile dest="build_yogi.sh" src="google/yogi/build_yogi.sh" />
   </project>
   <project path="private/google-modules" name="LineageOS/android_kernel_google_gs-6.6_google-modules" />
 </manifest>
+
